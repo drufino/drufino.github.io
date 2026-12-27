@@ -174,9 +174,15 @@ aside.sidebar {
   left: 0;
   width: 280px;
   height: calc(100vh - 2.6rem);
+  height: calc(100dvh - 2.6rem);
+  /* dvh is the height left visible by a phone browser's toolbar; 100vh
+     includes the part behind it (kept as the fallback for old browsers).
+     border-box keeps the padding inside that height, and the deep bottom
+     padding lets the last entry scroll well clear of the screen edge. */
+  box-sizing: border-box;
   overflow-y: auto;
   border-right: 1px solid var(--border);
-  padding: 1rem;
+  padding: 1rem 1rem 5rem;
   font-size: 0.82rem;
   background: var(--bg);
   color: var(--fg);
