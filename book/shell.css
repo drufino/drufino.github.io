@@ -487,3 +487,42 @@ iframe.ref-frame {
     width: 100%;
   }
 }
+
+/* Phones: the native disclosure triangle is too small to hit, and tapping
+   the entry's text navigates and closes the sidebar. Split the row instead:
+   the title navigates, and a wide chevron button at the right-hand edge
+   (behind a divider) expands and collapses. */
+@media (max-width: 760px) {
+  aside.sidebar { font-size: 0.95rem; }
+  aside.sidebar ol { padding-left: 1rem; }
+  aside.sidebar > ol { padding-left: 0; }
+  aside.sidebar summary {
+    list-style: none;
+    position: relative;
+    padding: 0.65rem 3.5rem 0.65rem 0;
+  }
+  aside.sidebar summary::-webkit-details-marker { display: none; }
+  aside.sidebar summary::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0.3rem;
+    bottom: 0.3rem;
+    width: 3rem;
+    border-left: 1px solid var(--muted);
+  }
+  aside.sidebar summary::after {
+    content: "";
+    position: absolute;
+    right: 1.35rem;
+    top: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.25rem;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(-45deg);
+  }
+  aside.sidebar details[open] > summary::after { transform: rotate(45deg); }
+  aside.sidebar li > a { display: block; padding: 0.65rem 0; }
+}
