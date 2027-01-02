@@ -39,16 +39,22 @@
     validPages.add(a.getAttribute('data-page'));
   });
   validPages.add(frame.getAttribute('src'));
-  // A permanent link is "#thm-<key>": the key comes from the book's source,
-  // so it survives renumbering, and anchors.js (written by split.py) says
-  // which page currently holds it.
+  // A permanent link is "#tag-<tag>" (see tags.csv) or "#thm-<key>". Neither
+  // changes on renumbering; anchors.js (written by split.py) says which page
+  // currently holds the result.
   var anchors = window.bookAnchors || {};
+  var tags = window.bookTags || {};
   var permanent = null;
   function openHash(){
     var wanted = location.hash.slice(1);
-    if (Object.prototype.hasOwnProperty.call(anchors, wanted)) {
-      permanent = {page: anchors[wanted], hash: wanted};
-      frame.src = permanent.page + '#' + wanted;
+    var has = Object.prototype.hasOwnProperty;
+    var id = wanted;
+    if (wanted.indexOf('tag-') === 0 && has.call(tags, wanted.slice(4))) {
+      id = 'thm-' + tags[wanted.slice(4)];
+    }
+    if (has.call(anchors, id)) {
+      permanent = {page: anchors[id], hash: wanted};
+      frame.src = permanent.page + '#' + id;
     } else if (wanted && validPages.has(wanted) && wanted !== frame.getAttribute('src')) {
       frame.src = wanted;
     }

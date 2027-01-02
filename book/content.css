@@ -456,6 +456,20 @@ nav.topbar .current {
   text-decoration: none;
 }
 
+/* The permanent tag after a result's heading. */
+.thm-tag {
+  float: right;
+  font-size: 0.75em;
+  font-style: normal;
+  opacity: 0.6;
+  text-decoration: none;
+}
+
+.thm-tag:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 .thm-anchor:hover {
   text-decoration: underline;
   cursor: pointer;
