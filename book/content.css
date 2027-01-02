@@ -467,7 +467,7 @@ nav.topbar .current {
    right-hand preview panel (or any #thm-KEY link) could land it partly
    hidden under the bar too. */
 [id^="thm-"] {
-  scroll-margin-top: 3.5rem;
+  scroll-margin-top: 4.5rem;
 }
 
 /* Set via REF_PANEL_ADJUST_SCRIPT when this page detects it's loaded in the
